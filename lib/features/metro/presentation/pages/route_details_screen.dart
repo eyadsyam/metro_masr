@@ -9,7 +9,6 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../bloc/metro_cubit.dart';
 import '../bloc/metro_state.dart';
 import '../widgets/journey_timeline.dart';
-import '../../domain/entities/saved_route.dart';
 import '../../domain/entities/station.dart';
 import '../../domain/entities/route_result.dart';
 import '../../../../core/state/user_cubit.dart';
