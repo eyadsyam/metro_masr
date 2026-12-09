@@ -1,5 +1,4 @@
 import '../entities/station.dart';
-import '../entities/route_result.dart';
 import '../entities/station_connection.dart';
 
 abstract class IMetroRepository {

@@ -171,7 +171,7 @@ class _MapScreenState extends State<MapScreen> {
                   initialZoom: 12.0,
                   onPositionChanged: (position, hasGesture) {
                     setState(() {
-                      _currentZoom = position.zoom ?? 12.0;
+                      _currentZoom = position.zoom;
                     });
                   },
                 ),
