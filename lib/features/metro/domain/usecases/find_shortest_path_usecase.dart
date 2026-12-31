@@ -149,17 +149,8 @@ class FindShortestPathUseCase {
       }
     }
 
-    // Pricing
-    int price = 0;
-    if (pricingCount <= 9) {
-      price = 8;
-    } else if (pricingCount <= 16) {
-      price = 10;
-    } else if (pricingCount <= 23) {
-      price = 15;
-    } else {
-      price = 20;
-    }
+    // Pricing: one table, shared with anything that quotes a fare.
+    final price = calculatePrice(pricingCount);
 
     // Time Estimate: 2 min per station hop, 5 min per transfer
     int totalTime = (pricingCount * 2) + (transfersCount * 5);
@@ -173,6 +164,9 @@ class FindShortestPathUseCase {
     );
   }
 
+  /// Ticket price in EGP for a trip that crosses [stationsCount] stations
+  /// (transfers between lines are not counted): up to 9 → 8, up to 16 → 10,
+  /// up to 23 → 15, more → 20.
   int calculatePrice(int stationsCount) {
     if (stationsCount <= 9) return 8;
     if (stationsCount <= 16) return 10;
